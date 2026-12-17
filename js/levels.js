@@ -1,0 +1,106 @@
+/* Prism Rush maps. Pure data, loaded before game.js.
+   gaps: [start, end] pit in the ground | blocks: { x, w, top } | spikes: tile x
+   pads / orbs: { x, y } | checkpoints: ground x | finish: x of the finish gate */
+window.PRISM_MAPS = [
+    {
+      id: 'neon-grid', name: 'Neon Grid', difficulty: 2, tagline: 'Learn the beat.',
+      clear: 'Every spike dodged. Every gap cleared.',
+      hueA: [186, 322], hueB: 112, hueSpeed: 0.045, sky: [252, 264], shapeBias: 0, shapeCount: 5,
+      finish: 350,
+      gaps: [[121, 124], [141, 144], [250, 253], [272, 275], [295, 298], [319, 322]],
+      blocks: [
+        { x: 68, w: 2, top: 1 },
+        { x: 95, w: 3, top: 2 },
+        { x: 210, w: 5, top: 1 }, { x: 215, w: 4, top: 2 }, { x: 219, w: 4, top: 3 }, { x: 223, w: 4, top: 4 },
+        { x: 257, w: 2, top: 1 }, { x: 278, w: 2, top: 1 },
+      ],
+      spikes: [
+        15, 23, 31, 39, 40, 48, 56, 57, 77, 86, 87, 106, 113, 114, 128, 134, 135, 149,
+        157, 158, 159, 166, 174, 175, 183, 184, 192, 199, 200,
+        236, 243, 244, 265, 288, 289, 304, 312, 313, 328, 335, 336, 342, 343, 344,
+      ],
+      pads: [], orbs: [],
+      checkpoints: [61, 101, 116.5, 145, 204.5, 231, 260, 283.8, 300, 323],
+    },
+    {
+      id: 'prism-drive', name: 'Prism Drive', difficulty: 3, tagline: 'Gold pads launch you high.',
+      clear: 'The gold pads did the heavy lifting.',
+      hueA: [292, 38], hueB: 152, hueSpeed: 0.05, sky: [286, 300], shapeBias: 1, shapeCount: 4,
+      finish: 318,
+      gaps: [[64, 67], [88, 91], [115, 118], [139, 142], [180, 183], [258, 261], [292, 295]],
+      blocks: [
+        { x: 72, w: 3, top: 1 },
+        { x: 96, w: 3, top: 1 }, { x: 100, w: 3, top: 2 }, { x: 104, w: 3, top: 3 },
+        { x: 130, w: 3, top: 2 },
+        { x: 172, w: 3, top: 1 },
+        { x: 204, w: 3, top: 1 }, { x: 208, w: 3, top: 2 }, { x: 212, w: 3, top: 3 },
+        { x: 282, w: 3, top: 2 },
+      ],
+      spikes: [
+        13, 21, 29, 30, 38, 48, 49, 50, 57, 58, 80, 81, 82, 149, 150, 156, 164, 165, 166,
+        190, 197, 198, 225, 226, 227, 236, 243, 244, 251, 264, 270, 271, 272, 303, 309, 310,
+      ],
+      pads: [{ x: 46, y: 0 }, { x: 78, y: 0 }, { x: 126, y: 0 }, { x: 162, y: 0 }, { x: 223, y: 0 }, { x: 278, y: 0 }],
+      orbs: [],
+      checkpoints: [42, 60, 87.5, 113, 125, 136, 153.5, 168, 188.5, 199.2, 220.5, 232.5, 256, 266.5, 276, 289.5, 300.5, 312],
+    },
+    {
+      id: 'stairway-sky', name: 'Stairway Sky', difficulty: 3, tagline: 'Climb the blocks. Mind the drop.',
+      clear: 'You owned every step.',
+      hueA: [160, 212], hueB: 138, hueSpeed: 0.05, sky: [214, 226], shapeBias: 2, shapeCount: 5,
+      finish: 346,
+      gaps: [[64, 67], [122, 125], [186, 189], [218, 221], [250, 256], [272, 275], [298, 304]],
+      blocks: [
+        { x: 44, w: 3, top: 1 }, { x: 50, w: 3, top: 2 }, { x: 56, w: 3, top: 3 },
+        { x: 105, w: 2, top: 1 }, { x: 109, w: 2, top: 2 }, { x: 113, w: 2, top: 3 },
+        { x: 161, w: 3, top: 2 }, { x: 166, w: 3, top: 3 },
+        { x: 194, w: 3, top: 1 }, { x: 198, w: 4, top: 2 }, { x: 202, w: 4, top: 3 }, { x: 206, w: 4, top: 4 },
+      ],
+      spikes: [
+        12, 20, 28, 36, 37, 73, 80, 87, 88, 97, 98, 99, 131, 138, 139, 148, 149, 150, 180,
+        227, 234, 235, 242, 265, 283, 284, 291, 314, 315, 316, 325, 332, 333,
+      ],
+      pads: [{ x: 95, y: 0 }, { x: 146, y: 0 }, { x: 157, y: 0 }, { x: 312, y: 0 }],
+      orbs: [{ x: 252.9, y: 1.6 }, { x: 300.9, y: 1.6 }],
+      checkpoints: [38.5, 62.5, 84.5, 120, 143.5, 173, 191, 214, 239.5, 246.5, 270.5, 294.5, 307, 322, 334],
+    },
+    {
+      id: 'violet-vault', name: 'Violet Vault', difficulty: 4, tagline: 'Tight spikes. Wide gaps. No mercy.',
+      clear: 'Precision under pressure.',
+      hueA: [262, 330], hueB: 70, hueSpeed: 0.055, sky: [268, 280], shapeBias: 0, shapeCount: 5,
+      finish: 352,
+      gaps: [[53, 56], [112, 116], [148, 155], [213, 217], [247, 254], [298, 302], [324, 331]],
+      blocks: [
+        { x: 91, w: 3, top: 1 }, { x: 96, w: 4, top: 2 }, { x: 101, w: 4, top: 3 },
+        { x: 190, w: 3, top: 1 }, { x: 194, w: 4, top: 2 }, { x: 198, w: 4, top: 3 }, { x: 202, w: 4, top: 4 },
+      ],
+      spikes: [
+        14, 22, 30, 31, 38, 45, 46, 62, 63, 64, 72, 73, 83, 84, 85, 123, 130, 131, 138, 139, 140,
+        163, 164, 172, 182, 183, 184, 224, 225, 226, 232, 233, 240, 262, 269, 270, 277, 278, 279,
+        289, 290, 291, 309, 310, 317, 339, 340, 347,
+      ],
+      pads: [{ x: 81, y: 0 }, { x: 180, y: 0 }, { x: 287, y: 0 }],
+      orbs: [{ x: 150.9, y: 1.6 }, { x: 249.9, y: 1.6 }, { x: 326.9, y: 1.6 }],
+      checkpoints: [40, 58.5, 78, 109, 118.5, 135, 144.5, 167.5, 176, 209.5, 219.5, 235.5, 243.5, 256.5, 273.5, 284, 293, 319.5, 334],
+    },
+    {
+      id: 'final-circuit', name: 'Final Circuit', difficulty: 5, tagline: 'Everything, everywhere, all at once.',
+      clear: 'You beat the whole circuit.',
+      hueA: [20, 320], hueB: 150, hueSpeed: 0.06, sky: [234, 250], shapeBias: 2, shapeCount: 6,
+      finish: 378,
+      gaps: [[45, 48], [112, 116], [147, 155], [219, 222], [242, 245], [251, 259], [324, 328]],
+      blocks: [
+        { x: 89, w: 3, top: 1 }, { x: 93, w: 4, top: 2 }, { x: 97, w: 4, top: 3 }, { x: 101, w: 4, top: 4 },
+        { x: 203, w: 3, top: 2 }, { x: 208, w: 4, top: 3 },
+        { x: 300, w: 3, top: 1 }, { x: 304, w: 4, top: 2 }, { x: 308, w: 4, top: 3 }, { x: 312, w: 4, top: 4 },
+      ],
+      spikes: [
+        13, 21, 29, 30, 37, 38, 39, 54, 61, 62, 69, 70, 71, 81, 82, 83, 122, 123, 130, 137, 138, 139,
+        162, 169, 170, 177, 178, 179, 189, 190, 191, 228, 235, 236, 265, 272, 273, 280, 281, 282,
+        292, 293, 294, 336, 337, 344, 351, 352, 360, 361, 362,
+      ],
+      pads: [{ x: 79, y: 0 }, { x: 187, y: 0 }, { x: 199, y: 0 }, { x: 290, y: 0 }],
+      orbs: [{ x: 149.9, y: 1.6 }, { x: 253.9, y: 1.6 }],
+      checkpoints: [41, 65, 76, 109, 134, 143, 165, 183, 195, 215.5, 231, 247, 268, 286, 320, 331, 339.5, 347, 356],
+    },
+  ];
