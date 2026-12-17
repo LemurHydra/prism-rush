@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#05030d">
+<meta name="description" content="Prism Rush: a one-button neon runner. Jump spikes, gaps, and stairways, and ride gold pads and orbs across five maps.">
+<title>Prism Rush — one-button neon runner</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage" class="stage" data-state="ready">
+  <canvas id="game" aria-label="Prism Rush game. The cube runs to the right on its own. Press Space, W, Up, or tap to jump."></canvas>
+  <div class="fx fx-vignette" aria-hidden="true"></div>
+  <div class="fx fx-scan" aria-hidden="true"></div>
+
+  <header class="hud" id="hud" aria-label="Run status">
+    <div class="hud-row">
+      <div class="hud-id">
+        <div class="brand-mini"><span class="brand-mark" aria-hidden="true"></span>Prism Rush</div>
+        <span class="map-mini" id="mapMini">Neon Grid</span>
+        <div class="attempt-block"><span class="stat-label">Attempt</span><strong id="attemptVal">01</strong></div>
+        <div class="best-mini" id="bestMini">Best —</div>
+      </div>
+      <div class="hud-actions">
+        <button id="practiceHud" class="chip" type="button" role="switch" aria-checked="false" aria-label="Practice mode: off" title="Practice mode — adds checkpoints">
+          <span class="chip-dot" aria-hidden="true"></span><span class="chip-text">Practice</span>
+        </button>
+        <div class="timer-wrap"><span class="stat-label">Run time</span><span id="timer">00:00.00</span></div>
+        <button id="soundHud" class="icon-btn sound-btn" type="button" aria-label="Sound: on" aria-pressed="true" title="Sound (M)">
+          <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19.2 6a8.6 8.6 0 0 1 0 12"/></svg>
+          <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 9.5l4.8 5"/><path d="M21.3 9.5l-4.8 5"/></svg>
+        </button>
+        <button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause" title="Pause (P)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4.2" height="16" rx="1.2"/><rect x="13.8" y="4" width="4.2" height="16" rx="1.2"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="hud-progress">
+      <div class="progress-track" role="progressbar" aria-label="Level progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+        <div class="progress-fill" id="progressFill"></div>
+        <span class="progress-head" id="progressHead"></span>
+      </div>
+      <span id="progressPct">0%</span>
+    </div>
+  </header>
+
+  <section id="screenReady" class="screen screen-ready" aria-labelledby="gameTitle">
+    <div class="title-tools">
+      <button id="soundReady" class="icon-btn sound-btn" type="button" aria-label="Sound: on" aria-pressed="true" title="Sound (M)">
+        <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19.2 6a8.6 8.6 0 0 1 0 12"/></svg>
+        <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 9.5l4.8 5"/><path d="M21.3 9.5l-4.8 5"/></svg>
+      </button>
+      <button id="fullBtn" class="icon-btn" type="button" aria-label="Enter fullscreen" title="Fullscreen (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>
+      </button>
+    </div>
+    <div class="panel-ready">
+      <div class="hero">
+        <p class="hero-kicker"><span class="brand-mark" aria-hidden="true"></span>One-button neon runner</p>
+        <h1 id="gameTitle" class="logo"><span class="logo-a">Prism</span><span class="logo-b">Rush</span></h1>
+        <p class="lede">Five neon maps. One cube. Jump spikes, gaps, and stairways. Ride gold pads and orbs to the finish.</p>
+      </div>
+      <div class="map-picker">
+        <div class="map-picker-head">
+          <p class="block-label" id="mapLabel">Choose a map</p>
+          <span class="map-count" id="mapCount">1 / 5</span>
+        </div>
+        <div class="map-list" id="mapList" role="radiogroup" aria-labelledby="mapLabel"></div>
+      </div>
+      <div class="ready-grid">
+        <div class="ready-block">
+          <p class="block-label">Jump</p>
+          <div class="keys" aria-label="Jump with Space, W, Up Arrow, click, or tap">
+            <span class="keycap">Space</span><span class="keycap">W</span><span class="keycap">↑</span><span class="or">or</span><span class="keycap keycap-wide">Click / Tap</span>
+          </div>
+          <p class="hint">Hold to jump again the moment you land. Press <kbd>P</kbd> to pause, <kbd>R</kbd> to restart.</p>
+        </div>
+        <div class="ready-block ready-actions">
+          <button id="startBtn" class="btn btn-primary" type="button"><span id="startLabel">Start run</span><span class="btn-icon" aria-hidden="true">▸</span></button>
+          <button id="practiceReady" class="switch" type="button" role="switch" aria-checked="false">
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span class="switch-copy"><strong>Practice mode</strong><small>Adds checkpoints. Best runs save only in normal mode.</small></span>
+          </button>
+        </div>
+      </div>
+      <div class="ready-foot">
+        <div class="skin-picker">
+          <span class="block-label" id="skinLabel">Cube</span>
+          <div class="skin-list" id="skinList" role="radiogroup" aria-labelledby="skinLabel"></div>
+          <span class="skin-name" id="skinName">Prism</span>
+        </div>
+        <p id="recordLine" class="record-line">No best run yet. Finish in normal mode to set one.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenComplete" class="screen screen-complete" role="dialog" aria-modal="true" aria-labelledby="completeTitle" hidden>
+    <div class="panel-result">
+      <p class="result-kicker" id="completeKicker">Run cleared</p>
+      <h2 id="completeTitle" class="result-title">Level <span>Complete</span></h2>
+      <p class="result-copy" id="completeCopy">Every spike dodged. Every gap cleared.</p>
+      <div class="result-stats">
+        <div class="result-stat"><span class="stat-label">Attempts</span><strong id="finalAttempts">1</strong></div>
+        <div class="result-stat"><span class="stat-label">Time</span><strong id="finalTime">00:00.00</strong></div>
+      </div>
+      <div class="result-meta">
+        <span class="result-jumps" id="finalJumps">0 jumps</span>
+        <div class="result-best" id="finalBest"></div>
+      </div>
+      <div class="result-actions">
+        <button id="nextBtn" class="btn btn-primary" type="button" hidden>Next map<span class="btn-icon" aria-hidden="true">▸</span></button>
+        <button id="againBtn" class="btn btn-primary" type="button">Play again<span class="btn-icon" aria-hidden="true">↻</span></button>
+        <button id="titleBtn" class="btn btn-ghost" type="button">Back to title</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenPause" class="screen screen-pause" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+    <div class="panel-pause">
+      <p class="result-kicker">Take a breather</p>
+      <h2 id="pauseTitle" class="result-title">Paused</h2>
+      <p class="result-copy">The cube is on hold. The run clock is stopped.</p>
+      <div class="result-actions col">
+        <button id="resumeBtn" class="btn btn-primary" type="button">Resume run</button>
+        <button id="restartBtn" class="btn btn-ghost" type="button">Restart run</button>
+        <button id="pauseTitleBtn" class="btn btn-quiet" type="button">Back to title</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="announcer" class="sr-only" aria-live="polite"></div>
+</div>
+<script src="js/levels.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
