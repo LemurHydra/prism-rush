@@ -2,6 +2,11 @@
    Loaded right after js/game.js. It reads live game state through window.PrismBridge,
    which exposes the values and getters from the main game closure. */
 window.PrismRenderer = ((S) => {
+  // Fail loudly at load if the drawing layer and the game bridge disagree,
+  // instead of throwing inside the frame loop and leaving the map undrawn.
+  const REQUIRED = ['ctx', 'view', 'game', 'visual', 'particles', 'groundSegs', 'reduceMotion', 'hsla', 'hsl', 'clamp', 'mod', 'hash', 'TAU', 'START', 'getPalette', 'map', 'checkpoints', 'padList', 'orbList', 'skin'];
+  const missing = REQUIRED.filter((k) => !(k in S));
+  if (missing.length) throw new Error('PrismRenderer: window.PrismBridge is missing: ' + missing.join(', '));
   with (S) {
     /* ================= Particles ================= */
     function addParticle(opt) {
@@ -837,8 +842,19 @@ window.PrismRenderer = ((S) => {
       }
     }
 
+    // If drawing ever throws, report it once and keep the game loop and HUD alive.
+    let renderErrorShown = false;
+    function safeRender() {
+      try { render(); } catch (err) {
+        if (!renderErrorShown) {
+          renderErrorShown = true;
+          console.error('Prism Rush drawing error. The map may not show fully:', err);
+        }
+      }
+    }
+
     return {
-      render,
+      render: safeRender,
       addParticle,
       emitJumpDust, emitLandingDust, emitTrail, emitPadBurst, emitOrbBurst, emitCheckpointPing,
       spawnDeathBurst, spawnCompleteBurst, updateParticles,
