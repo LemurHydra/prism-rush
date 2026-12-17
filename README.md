@@ -2,7 +2,7 @@
 
 A one-button neon runner in the browser, inspired by Geometry Dash. No build step and no libraries: plain HTML, CSS and JavaScript.
 
-Play: open `index.html`, or visit the deployed site.
+Play: open `index.html`, or visit https://prism-rush-eta.vercel.app
 
 ## Controls
 
