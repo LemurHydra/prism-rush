@@ -34,6 +34,7 @@ Gold pads launch the cube on contact. Hold jump while touching a gold orb to boo
 - `js/levels.js` — map data
 - `js/audio.js` — sound effects and music
 - `js/game.js` — game loop, physics, input and UI
+- `js/render.js` — drawing: particles, scenery, hazards, the cube and overlays
 - `favicon.svg` — icon
 
 ## Run locally
