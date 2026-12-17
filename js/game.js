@@ -897,7 +897,7 @@
   // Drawing and particles live in js/render.js, loaded right after this file.
   // They read live game state through this bridge of values and getters.
   window.PrismBridge = {
-    ctx, view, game, visual, particles, reduceMotion, hsla, hsl, clamp, mod, hash, TAu, START, getPalette,
+    ctx, view, game, visual, particles, reduceMotion, hsla, hsl, clamp, mod, hash, TAU, START, getPalette,
     get map() { return map; },
     get checkpoints() { return checkpoints; },
     get padList() { return padList; },
